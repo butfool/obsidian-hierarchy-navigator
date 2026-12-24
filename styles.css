@@ -44,6 +44,32 @@
   border: 0;
 }
 
+/* Obsidian 1.16+ Live Preview with "Backlinks in document" lays out
+   `.cm-sizer.has-backlinks` as a named CSS grid. The injected `.hn-root` is an
+   extra child, so the auto-placed body would fall after the backlinks row.
+   Reserve an explicit row for the block and pin every row when we are present. */
+.markdown-source-view.mod-cm6 .cm-sizer.has-backlinks:has(> .hn-root) {
+  grid-template-rows:
+    [title] auto
+    [hierarchy] auto
+    [properties] auto
+    [text] auto
+    [backlinks] minmax(min-content, 1fr);
+}
+.markdown-source-view.mod-cm6 .cm-sizer.has-backlinks:has(> .hn-root) > .iconic-title-wrapper,
+.markdown-source-view.mod-cm6 .cm-sizer.has-backlinks:has(> .hn-root) > .inline-title {
+  grid-row: title;
+}
+.markdown-source-view.mod-cm6 .cm-sizer.has-backlinks:has(> .hn-root) > .hn-root {
+  grid-row: hierarchy;
+}
+.markdown-source-view.mod-cm6 .cm-sizer.has-backlinks:has(> .hn-root) > .metadata-container {
+  grid-row: properties;
+}
+.markdown-source-view.mod-cm6 .cm-sizer.has-backlinks:has(> .hn-root) > .cm-contentContainer {
+  grid-row: text;
+}
+
 /* ── Top rail: header row + collapse toggle ── */
 .hn-rail {
   display: flex;
